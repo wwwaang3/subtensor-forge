@@ -1,0 +1,266 @@
+{
+  "generatedAtUtc": "2026-12-09T10:51:13.183Z",
+  "network": "Bittensor Finney Mainnet",
+  "chainId": 964,
+  "blockNumber": 9684104,
+  "rpcUrl": "https://lite.chain.opentensor.ai",
+  "precompileCount": 25,
+  "subnets": [
+    {
+      "network": "Bittensor Finney Mainnet",
+      "rpcUrl": "https://lite.chain.opentensor.ai",
+      "chainId": 964,
+      "blockNumber": 9684104,
+      "netuid": 1,
+      "metagraph": {
+        "uidCount": 256,
+        "uid0Hotkey": "0x14d14b9b631bf18d8f6b8fcf4d4f2f1328eff7eb9b8d9af5a6010ca96de11a78"
+      },
+      "subnet": {
+        "kappa": 32767,
+        "immunityPeriodBlocks": 7200,
+        "yuma3Enabled": false,
+        "isDissolving": false,
+        "mechanism": 1
+      },
+      "alphaPool": {
+        "alphaPriceRaw": "5127251000000000",
+        "alphaPriceTaoApprox": 0.00512725,
+        "taoInPoolRao": "20395692654397",
+        "taoInPool": 20395.6927,
+        "alphaInPoolRao": "3977900125876244",
+        "alphaInPool": 3977900.1259,
+        "alphaOutPoolRao": "2553886569385045",
+        "alphaOutPool": 2553886.5694,
+        "spotRatioTaoPerAlpha": 0.00512725
+      },
+      "swapCurve": [
+        {
+          "taoIn": 1,
+          "raoIn": "1000000000",
+          "alphaOutRao": "194928517559",
+          "alphaOut": 194.928518,
+          "effectiveTaoPerAlpha": 0.00513009,
+          "priceImpactPct": 0.0553
+        },
+        {
+          "taoIn": 10,
+          "raoIn": "10000000000",
+          "alphaOutRao": "1948425868104",
+          "alphaOut": 1948.425868,
+          "effectiveTaoPerAlpha": 0.00513235,
+          "priceImpactPct": 0.0994
+        },
+        {
+          "taoIn": 50,
+          "raoIn": "50000000000",
+          "alphaOutRao": "9723079390306",
+          "alphaOut": 9723.07939,
+          "effectiveTaoPerAlpha": 0.0051424,
+          "priceImpactPct": 0.2955
+        },
+        {
+          "taoIn": 100,
+          "raoIn": "100000000000",
+          "alphaOutRao": "19398742929530",
+          "alphaOut": 19398.74293,
+          "effectiveTaoPerAlpha": 0.00515497,
+          "priceImpactPct": 0.5407
+        }
+      ],
+      "timestampUtc": "2026-12-09T10:51:11.184Z"
+    },
+    {
+      "network": "Bittensor Finney Mainnet",
+      "rpcUrl": "https://lite.chain.opentensor.ai",
+      "chainId": 964,
+      "blockNumber": 9684104,
+      "netuid": 8,
+      "metagraph": {
+        "uidCount": 256,
+        "uid0Hotkey": "0x287a5252a57069868d717cfcf8042ea7f9343242b450e3b0ec01fef21a90c80c"
+      },
+      "subnet": {
+        "kappa": 32767,
+        "immunityPeriodBlocks": 1200,
+        "yuma3Enabled": false,
+        "isDissolving": false,
+        "mechanism": 1
+      },
+      "alphaPool": {
+        "alphaPriceRaw": "36573203000000000",
+        "alphaPriceTaoApprox": 0.0365732,
+        "taoInPoolRao": "93672829536555",
+        "taoInPool": 93672.8295,
+        "alphaInPoolRao": "2561242198628748",
+        "alphaInPool": 2561242.1986,
+        "alphaOutPoolRao": "4175529122662102",
+        "alphaOutPool": 4175529.1227,
+        "spotRatioTaoPerAlpha": 0.0365732
+      },
+      "swapCurve": [
+        {
+          "taoIn": 1,
+          "raoIn": "1000000000",
+          "alphaOutRao": "27328363282",
+          "alphaOut": 27.328363,
+          "effectiveTaoPerAlpha": 0.03659202,
+          "priceImpactPct": 0.0515
+        },
+        {
+          "taoIn": 10,
+          "raoIn": "10000000000",
+          "alphaOutRao": "273257391813",
+          "alphaOut": 273.257392,
+          "effectiveTaoPerAlpha": 0.03659553,
+          "priceImpactPct": 0.0611
+        },
+        {
+          "taoIn": 50,
+          "raoIn": "50000000000",
+          "alphaOutRao": "1365704134419",
+          "alphaOut": 1365.704134,
+          "effectiveTaoPerAlpha": 0.03661115,
+          "priceImpactPct": 0.1038
+        },
+        {
+          "taoIn": 100,
+          "raoIn": "100000000000",
+          "alphaOutRao": "2729952605017",
+          "alphaOut": 2729.952605,
+          "effectiveTaoPerAlpha": 0.03663067,
+          "priceImpactPct": 0.1571
+        }
+      ],
+      "timestampUtc": "2026-12-09T10:51:12.217Z"
+    },
+    {
+      "network": "Bittensor Finney Mainnet",
+      "rpcUrl": "https://lite.chain.opentensor.ai",
+      "chainId": 964,
+      "blockNumber": 9684104,
+      "netuid": 19,
+      "metagraph": {
+        "uidCount": 256,
+        "uid0Hotkey": "0xd4f9b028d7acb36fd820b7435cf484ac0b5b08c00cb247fc99a1608992b89525"
+      },
+      "subnet": {
+        "kappa": 32767,
+        "immunityPeriodBlocks": 21600,
+        "yuma3Enabled": false,
+        "isDissolving": false,
+        "mechanism": 1
+      },
+      "alphaPool": {
+        "alphaPriceRaw": "7517195000000000",
+        "alphaPriceTaoApprox": 0.00751719,
+        "taoInPoolRao": "28508241745337",
+        "taoInPool": 28508.2417,
+        "alphaInPoolRao": "3792404264467293",
+        "alphaInPool": 3792404.2645,
+        "alphaOutPoolRao": "2873302724063169",
+        "alphaOutPool": 2873302.7241,
+        "spotRatioTaoPerAlpha": 0.00751719
+      },
+      "swapCurve": [
+        {
+          "taoIn": 1,
+          "raoIn": "1000000000",
+          "alphaOutRao": "132956695802",
+          "alphaOut": 132.956696,
+          "effectiveTaoPerAlpha": 0.00752125,
+          "priceImpactPct": 0.0539
+        },
+        {
+          "taoIn": 10,
+          "raoIn": "10000000000",
+          "alphaOutRao": "1329147573622",
+          "alphaOut": 1329.147574,
+          "effectiveTaoPerAlpha": 0.00752362,
+          "priceImpactPct": 0.0855
+        },
+        {
+          "taoIn": 50,
+          "raoIn": "50000000000",
+          "alphaOutRao": "6636434217912",
+          "alphaOut": 6636.434218,
+          "effectiveTaoPerAlpha": 0.00753417,
+          "priceImpactPct": 0.2258
+        },
+        {
+          "taoIn": 100,
+          "raoIn": "100000000000",
+          "alphaOutRao": "13249682445901",
+          "alphaOut": 13249.682446,
+          "effectiveTaoPerAlpha": 0.00754735,
+          "priceImpactPct": 0.4012
+        }
+      ],
+      "timestampUtc": "2026-12-09T10:51:12.669Z"
+    },
+    {
+      "network": "Bittensor Finney Mainnet",
+      "rpcUrl": "https://lite.chain.opentensor.ai",
+      "chainId": 964,
+      "blockNumber": 9684104,
+      "netuid": 64,
+      "metagraph": {
+        "uidCount": 256,
+        "uid0Hotkey": "0xe2599a8097f4e659a32e02ae822d3e639d7f58a42d9f76e6685bf52b61b1d063"
+      },
+      "subnet": {
+        "kappa": 32767,
+        "immunityPeriodBlocks": 5000,
+        "yuma3Enabled": false,
+        "isDissolving": false,
+        "mechanism": 1
+      },
+      "alphaPool": {
+        "alphaPriceRaw": "57342609000000000",
+        "alphaPriceTaoApprox": 0.05734261,
+        "taoInPoolRao": "187077772408941",
+        "taoInPool": 187077.7724,
+        "alphaInPoolRao": "3262456614049890",
+        "alphaInPool": 3262456.614,
+        "alphaOutPoolRao": "3627971382366275",
+        "alphaOutPool": 3627971.3824,
+        "spotRatioTaoPerAlpha": 0.05734261
+      },
+      "swapCurve": [
+        {
+          "taoIn": 1,
+          "raoIn": "1000000000",
+          "alphaOutRao": "17430164358",
+          "alphaOut": 17.430164,
+          "effectiveTaoPerAlpha": 0.05737181,
+          "priceImpactPct": 0.0509
+        },
+        {
+          "taoIn": 10,
+          "raoIn": "10000000000",
+          "alphaOutRao": "174293262770",
+          "alphaOut": 174.293263,
+          "effectiveTaoPerAlpha": 0.05737456,
+          "priceImpactPct": 0.0557
+        },
+        {
+          "taoIn": 50,
+          "raoIn": "50000000000",
+          "alphaOutRao": "871280124987",
+          "alphaOut": 871.280125,
+          "effectiveTaoPerAlpha": 0.05738682,
+          "priceImpactPct": 0.0771
+        },
+        {
+          "taoIn": 100,
+          "raoIn": "100000000000",
+          "alphaOutRao": "1742095001561",
+          "alphaOut": 1742.095002,
+          "effectiveTaoPerAlpha": 0.05740215,
+          "priceImpactPct": 0.1038
+        }
+      ],
+      "timestampUtc": "2026-12-09T10:51:13.183Z"
+    }
+  ]
+}

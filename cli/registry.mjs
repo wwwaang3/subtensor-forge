@@ -1,0 +1,42 @@
+export const NETWORKS = {
+  finney: {
+    name: "Bittensor Finney Mainnet",
+    rpcUrl: "https://lite.chain.opentensor.ai",
+    altRpcUrl: "https://entrypoint-finney.opentensor.ai:443",
+    chainId: 964,
+  },
+  testnet: {
+    name: "Bittensor Testnet",
+    rpcUrl: "https://test.chain.opentensor.ai",
+    altRpcUrl: "https://test.finney.opentensor.ai:443",
+    chainId: 945,
+  },
+};
+
+export const PRECOMPILES = [
+  { address: "0x0000000000000000000000000000000000000400", name: "Sha3FIPS256", interface: "N/A", category: "Crypto", status: "active", note: "Substrate FIPS-202 SHA3-256 hash" },
+  { address: "0x0000000000000000000000000000000000000401", name: "ECRecoverPublicKey", interface: "N/A", category: "Crypto", status: "active", note: "Raw secp256k1 pubkey recovery" },
+  { address: "0x0000000000000000000000000000000000000402", name: "Ed25519Verify", interface: "IEd25519Verify", category: "Crypto", status: "active", note: "Ed25519 signature verification" },
+  { address: "0x0000000000000000000000000000000000000403", name: "Sr25519Verify", interface: "ISr25519Verify", category: "Crypto", status: "active", note: "Substrate Schnorrkel sr25519 verify" },
+  { address: "0x0000000000000000000000000000000000000800", name: "BalanceTransferPrecompile", interface: "ISubtensorBalanceTransfer", category: "Subtensor", status: "active", note: "Transfer native TAO between EVM & Substrate SS58" },
+  { address: "0x0000000000000000000000000000000000000801", name: "StakingPrecompile (V1)", interface: "IStaking (V1)", category: "Subtensor", status: "legacy", note: "Legacy interface; migrate new integrations to 0x0805" },
+  { address: "0x0000000000000000000000000000000000000802", name: "MetagraphPrecompile", interface: "IMetagraph", category: "Subtensor", status: "active", note: "Per-neuron stake, vtrust, emission, rank, axon, hotkey views" },
+  { address: "0x0000000000000000000000000000000000000803", name: "SubnetPrecompile", interface: "ISubnet", category: "Subtensor", status: "active", note: "Subnet registration, hyperparameters, dissolution & emission weights" },
+  { address: "0x0000000000000000000000000000000000000804", name: "NeuronPrecompile", interface: "INeuron", category: "Subtensor", status: "active", note: "Serve axon/prometheus & set/commit-reveal weights from EVM" },
+  { address: "0x0000000000000000000000000000000000000805", name: "StakingPrecompileV2", interface: "IStakingV2", category: "Subtensor", status: "active", note: "Current staking precompile (9-dec rao/alpha, limit & lock ops)" },
+  { address: "0x0000000000000000000000000000000000000806", name: "UidLookupPrecompile", interface: "IUidLookup", category: "Subtensor", status: "active", note: "Bi-directional EVM <-> Subnet UID association lookup" },
+  { address: "0x0000000000000000000000000000000000000807", name: "StorageQueryPrecompile", interface: "Selectorless", category: "Subtensor", status: "deprecation_planned", note: "Raw storage reads planned for deprecation; use typed view precompiles" },
+  { address: "0x0000000000000000000000000000000000000808", name: "AlphaPrecompile", interface: "IAlpha", category: "Subtensor", status: "active", note: "dTAO pool reserves, spot/EMA alpha price & swap simulation" },
+  { address: "0x0000000000000000000000000000000000000809", name: "CrowdloanPrecompile", interface: "ICrowdloan", category: "Subtensor", status: "active", note: "On-chain subnet crowdloan contributions & lifecycle" },
+  { address: "0x000000000000000000000000000000000000080a", name: "LeasingPrecompile", interface: "ILeasing", category: "Subtensor", status: "active", note: "Beneficiary subnet leasing & share allocation" },
+  { address: "0x000000000000000000000000000000000000080b", name: "ProxyPrecompile", interface: "IProxy", category: "Subtensor", status: "active", note: "Substrate proxy account delegation from EVM" },
+  { address: "0x000000000000000000000000000000000000080c", name: "AddressMappingPrecompile", interface: "IAddressMapping", category: "Subtensor", status: "active", note: "H160 <-> Substrate AccountId32 conversions" },
+  { address: "0x000000000000000000000000000000000000080d", name: "VotingPowerPrecompile", interface: "IVotingPower", category: "Subtensor", status: "active", note: "Validator & delegator governance voting power queries" },
+  { address: "0x000000000000000000000000000000000000080e", name: "BalancePrecompile", interface: "IBalance", category: "Subtensor", status: "active", note: "Substrate free & locked TAO balance lookups" },
+  { address: "0x000000000000000000000000000000000000080f", name: "SchedulerPrecompile", interface: "IScheduler", category: "Subtensor", status: "active", note: "Runtime agenda lookup & scheduling metadata" },
+  { address: "0x0000000000000000000000000000000000000810", name: "DrandPrecompile", interface: "IDrand", category: "Subtensor", status: "active", note: "Latest Drand randomness beacon round & pulse" },
+  { address: "0x0000000000000000000000000000000000000811", name: "TimestampPrecompile", interface: "ITimestamp", category: "Subtensor", status: "active", note: "Pallet Timestamp now() millisecond view" },
+  { address: "0x0000000000000000000000000000000000000812", name: "RuntimeConfigurationPrecompile", interface: "IRuntimeConfiguration", category: "Subtensor", status: "active", note: "Runtime feature flags & protocol parameter reads" },
+  { address: "0x0000000000000000000000000000000000000813", name: "PrecompileRegistry", interface: "IPrecompileRegistry", category: "Subtensor", status: "active", note: "On-chain deprecation & disabled status oracle" },
+  { address: "0x0000000000000000000000000000000000000814", name: "GammaPrecompile", interface: "IGamma", category: "Subtensor", status: "active", note: "Inter-subnet gamma minting & cross-subnet treasury views" },
+];

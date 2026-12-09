@@ -1,0 +1,20 @@
+{
+  "name": "subtensor-forge",
+  "version": "0.1.0",
+  "description": "Bittensor Subtensor EVM Precompile DevKit (0x0800..0x0814), Foundry Harness, Rao/Wei Static Auditor, CLI & MCP Server",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "subtensor-forge": "./cli/subtensor-forge.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/cli.test.mjs",
+    "inspect": "node cli/subtensor-forge.mjs inspect --net finney --netuid 1",
+    "audit": "node cli/subtensor-forge.mjs audit contracts/examples",
+    "mcp": "node cli/mcp-server.mjs",
+    "snapshot": "node cli/subtensor-forge.mjs snapshot --net finney --netuids 1,8,19,64 --out docs/finney-snapshot.json"
+  }
+}

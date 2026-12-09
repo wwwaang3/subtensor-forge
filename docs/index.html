@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SubtensorForge — Bittensor Subtensor EVM Precompile DevKit (0x0800..0x0814)</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: #0e1522;
+      --panel2: #131d2e;
+      --border: #1e2d45;
+      --text: #e6eef9;
+      --muted: #8da2c0;
+      --accent: #38bdf8;
+      --accent2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #0f1b2d 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 18, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      display: grid; place-items: center; font-weight: 800; color: #051018; font-family: var(--mono);
+    }
+    .brand h1 { font-size: 18px; margin: 0; letter-spacing: 0.2px; }
+    .brand small { color: var(--muted); font-size: 12px; display: block; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      font-size: 12px; font-family: var(--mono);
+      padding: 5px 10px; border-radius: 999px;
+      background: var(--panel2); border: 1px solid var(--border); color: var(--accent);
+    }
+    .pill.green { color: var(--accent2); border-color: rgba(34,197,94,0.35); }
+    nav.tabs { display: flex; gap: 6px; padding-bottom: 12px; flex-wrap: wrap; }
+    nav.tabs button {
+      background: transparent; color: var(--muted);
+      border: 1px solid transparent; border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    nav.tabs button.active {
+      background: var(--panel2); color: var(--text); border-color: var(--accent);
+    }
+    main { padding: 24px 0 48px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin-bottom: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .kpi label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; display: block; }
+    .kpi .val { font-family: var(--mono); font-size: 18px; font-weight: 700; margin-top: 4px; color: #fff; }
+    .kpi .sub { color: var(--muted); font-size: 12px; font-family: var(--mono); margin-top: 2px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    button.btn, select, input, textarea {
+      background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 13px; font-family: var(--mono);
+    }
+    button.btn { cursor: pointer; font-family: var(--sans); font-weight: 600; }
+    button.btn.primary { background: linear-gradient(135deg, #0284c7, #0ea5e9); border-color: #38bdf8; color: #04101a; }
+    button.btn.active { border-color: var(--accent); color: var(--accent); }
+    textarea { width: 100%; min-height: 220px; resize: vertical; line-height: 1.45; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    td.mono, th.mono { font-family: var(--mono); }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; font-family: var(--mono);
+    }
+    .badge.crit { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+    .badge.high { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+    .badge.med { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+    .badge.ok { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+    pre {
+      background: #060910; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; overflow-x: auto; font-family: var(--mono); font-size: 12px; color: #cde2ff; margin: 8px 0 0;
+    }
+    .hidden { display: none; }
+    .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo">τF</div>
+          <div>
+            <h1>SubtensorForge</h1>
+            <small>Bittensor EVM Precompile DevKit (0x0800..0x0814) · Fork Hydration · Rao/Wei Safety Auditor · MCP</small>
+          </div>
+        </div>
+        <div class="pills">
+          <span class="pill green" id="rpc-status-pill">Finney 964 · Block 9684104</span>
+          <a class="pill" href="https://github.com/wwwaang3/subtensor-forge" target="_blank" rel="noreferrer" style="text-decoration:none">GitHub Repo</a>
+        </div>
+      </div>
+      <nav class="tabs" id="nav-tabs">
+        <button data-tab="explorer" class="active">1. Live Precompile Explorer</button>
+        <button data-tab="auditor">2. Rao/Wei Auditor &amp; Calldata Lab</button>
+        <button data-tab="registry">3. 25-Precompile Registry</button>
+        <button data-tab="mcp">4. Fork Hydration &amp; MCP</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- TAB 1: LIVE EXPLORER -->
+    <section id="tab-explorer">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div class="row">
+            <select id="net-select">
+              <option value="finney">Finney Mainnet (Chain ID 964)</option>
+              <option value="testnet">Bittensor Testnet (Chain ID 945)</option>
+            </select>
+            <div class="row" id="subnet-pills">
+              <button class="btn active" data-uid="1">SN1</button>
+              <button class="btn" data-uid="8">SN8</button>
+              <button class="btn" data-uid="19">SN19</button>
+              <button class="btn" data-uid="64">SN64</button>
+            </div>
+            <input id="custom-uid" type="number" min="0" max="65535" value="1" style="width:92px" title="Custom NetUID" />
+            <button class="btn primary" id="btn-live-query">Query Live RPC (Batch eth_call)</button>
+          </div>
+          <span class="muted" id="query-meta">Loaded verified Finney snapshot (block 9684104)</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="kpi"><label>Chain / Block</label><div class="val" id="kpi-chain">964 / #9684104</div><div class="sub" id="kpi-net">Bittensor Finney Mainnet</div></div>
+        <div class="kpi"><label>Spot Alpha Price (0x0808)</label><div class="val" id="kpi-price">0.00512725 TAO</div><div class="sub" id="kpi-price-raw">raw 5127251000000000</div></div>
+        <div class="kpi"><label>Pool Liquidity (TAO / Alpha)</label><div class="val" id="kpi-pools">20,395.69 TAO</div><div class="sub" id="kpi-alpha-pool">3,977,900.13 α</div></div>
+        <div class="kpi"><label>Metagraph &amp; Subnet (0x0802 / 0x0803)</label><div class="val" id="kpi-uids">256 UIDs · κ=32767</div><div class="sub" id="kpi-flags">Immunity 7200 · Dissolving: false</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin-top:0">dTAO Swap Price Impact Curve (IAlpha.simSwapTaoForAlpha @ 0x0808)</h3>
+          <p class="muted">Real constant-product AMM slippage curve across 1, 10, 50, and 100 TAO orders.</p>
+          <svg id="slippage-svg" viewBox="0 0 560 230" width="100%" height="230" style="background:#060a12;border:1px solid var(--border);border-radius:8px"></svg>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Swap Simulation Table</h3>
+          <table>
+            <thead><tr><th>Order (TAO)</th><th>Alpha Out (α)</th><th>Exec TAO/α</th><th>Impact (%)</th></tr></thead>
+            <tbody id="swap-tbody"></tbody>
+          </table>
+          <div style="margin-top:12px">
+            <label class="muted">UID 0 Hotkey (0x0802 getHotkey):</label>
+            <pre id="hotkey0-pre">0x14d14b9b631bf18d8f6b8fcf4d4f2f1328eff7eb9b8d9af5a6010ca96de11a78</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AUDITOR & CALLDATA LAB -->
+    <section id="tab-auditor" class="hidden">
+      <div class="two-col">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <h3 style="margin:0">8-Rule Bittensor Solidity Safety Auditor (SF-001..SF-008)</h3>
+            <div class="row">
+              <button class="btn" id="btn-preset-vuln">Load Vulnerable Fixture</button>
+              <button class="btn" id="btn-preset-safe">Load SafeAlphaVault</button>
+              <button class="btn primary" id="btn-run-audit">Run Audit</button>
+            </div>
+          </div>
+          <textarea id="audit-src"></textarea>
+          <div id="audit-results" style="margin-top:14px"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 style="margin-top:0">TAO ↔ 9-Dec Rao ↔ 18-Dec EVM Wei Guard</h3>
+            <p class="muted">Prevents 1e9x stake over-scaling and sub-rao dust truncation before calling 0x0805.</p>
+            <div class="row">
+              <select id="unit-kind">
+                <option value="tao">TAO (Decimal)</option>
+                <option value="wei">EVM Wei (10^-18)</option>
+                <option value="rao">Bittensor Rao (10^-9)</option>
+              </select>
+              <input id="unit-val" type="text" value="1.5" style="flex:1" />
+            </div>
+            <pre id="unit-out"></pre>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0">ABI Calldata &amp; `cast call` Builder</h3>
+            <div class="row" style="margin-bottom:8px">
+              <select id="cd-sig" style="flex:1">
+                <option value="getUidCount">IMetagraph.getUidCount(uint16)</option>
+                <option value="getAlphaPrice">IAlpha.getAlphaPrice(uint16)</option>
+                <option value="getTaoInPool">IAlpha.getTaoInPool(uint16)</option>
+                <option value="simSwapTaoForAlpha">IAlpha.simSwapTaoForAlpha(uint16,uint64)</option>
+                <option value="isSubnetDissolving">ISubnet.isSubnetDissolving(uint16)</option>
+              </select>
+              <input id="cd-netuid" type="number" value="1" style="width:82px" title="netuid" />
+              <input id="cd-rao" type="text" value="1000000000" style="width:130px" title="rao (if simSwap)" />
+            </div>
+            <pre id="cd-out"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REGISTRY -->
+    <section id="tab-registry" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px">
+          <h3 style="margin:0">Canonical Subtensor EVM Precompile Directory (25 Addresses)</h3>
+          <div class="row">
+            <input id="reg-filter" type="text" placeholder="Filter by address, name, or interface..." style="width:260px" />
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Address</th><th>Precompile</th><th>Solidity Interface</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody id="reg-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: FORK HYDRATION & MCP -->
+    <section id="tab-mcp" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0">Why Standard `forge test --fork-url` Fails on Subtensor &amp; How SubtensorForge Fixes It</h3>
+        <p class="muted">
+          Running <code>forge test --fork-url https://lite.chain.opentensor.ai</code> connects cleanly to Finney block height (chainId 964),
+          but local REVM has <strong>0 bytes of runtime code</strong> at <code>0x0800..0x0814</code> because Bittensor precompiles are implemented natively in Substrate Rust.
+          SubtensorForge snapshots live chain state into <code>contracts/mocks/FinneyHydratedState.sol</code> and injects faithful mocks with <code>vm.etch</code>.
+        </p>
+        <pre># Refresh live Finney snapshot &amp; Solidity fixture
+node cli/subtensor-forge.mjs snapshot --net finney --netuids 1,8,19,64 \
+  --out docs/finney-snapshot.json --sol contracts/mocks/FinneyHydratedState.sol
+
+# Run 21 Foundry unit, fuzz &amp; hydrated Finney parity tests (offline, instant)
+forge test --no-match-path test/FinneyForkProbe.t.sol -vv
+
+# Prove raw REVM lacks Rust precompiles on live Finney fork (1/1 test)
+forge test --match-path test/FinneyForkProbe.t.sol --fork-url https://lite.chain.opentensor.ai -vv
+
+# Run 22 Node unit, auditor, selector &amp; live Finney/Testnet RPC parity tests
+node --test tests/cli.test.mjs tests/finney-parity.test.mjs</pre>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Zero-Dependency Stdio MCP Server (5 Tools for Coding Agents)</h3>
+        <pre>{
+  "mcpServers": {
+    "subtensor-forge": {
+      "command": "node",
+      "args": ["/path/to/subtensor-forge/cli/mcp-server.mjs"]
+    }
+  }
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const FALLBACK_SNAPSHOT = {
+      generatedAtUtc: "2026-12-09T10:51:13.183Z",
+      network: "Bittensor Finney Mainnet",
+      chainId: 964,
+      blockNumber: 9684104,
+      subnets: [
+        {
+          netuid: 1, chainId: 964, blockNumber: 9684104, network: "Bittensor Finney Mainnet",
+          metagraph: { uidCount: 256, uid0Hotkey: "0x14d14b9b631bf18d8f6b8fcf4d4f2f1328eff7eb9b8d9af5a6010ca96de11a78" },
+          subnet: { kappa: 32767, immunityPeriodBlocks: 7200, yuma3Enabled: false, isDissolving: false, mechanism: 1 },
+          alphaPool: { alphaPriceRaw: "5127251000000000", alphaPriceTaoApprox: 0.00512725, taoInPool: 20395.6927, alphaInPool: 3977900.1259 },
+          swapCurve: [
+            { taoIn: 1, alphaOut: 194.928518, effectiveTaoPerAlpha: 0.00513009, priceImpactPct: 0.0553 },
+            { taoIn: 10, alphaOut: 1948.425868, effectiveTaoPerAlpha: 0.00513235, priceImpactPct: 0.0994 },
+            { taoIn: 50, alphaOut: 9723.07939, effectiveTaoPerAlpha: 0.0051424, priceImpactPct: 0.2955 },
+            { taoIn: 100, alphaOut: 19398.74293, effectiveTaoPerAlpha: 0.00515497, priceImpactPct: 0.5407 }
+          ]
+        }
+      ]
+    };
+
+    const PRECOMPILES = [
+      { address: "0x0000000000000000000000000000000000000400", name: "Sha3FIPS256", interface: "N/A", category: "Crypto", status: "active", note: "Substrate FIPS-202 SHA3-256 hash" },
+      { address: "0x0000000000000000000000000000000000000401", name: "ECRecoverPublicKey", interface: "N/A", category: "Crypto", status: "active", note: "Raw secp256k1 pubkey recovery" },
+      { address: "0x0000000000000000000000000000000000000402", name: "Ed25519Verify", interface: "IEd25519Verify", category: "Crypto", status: "active", note: "Ed25519 signature verification" },
+      { address: "0x0000000000000000000000000000000000000403", name: "Sr25519Verify", interface: "ISr25519Verify", category: "Crypto", status: "active", note: "Substrate Schnorrkel sr25519 verify" },
+      { address: "0x0000000000000000000000000000000000000800", name: "BalanceTransferPrecompile", interface: "ISubtensorBalanceTransfer", category: "Subtensor", status: "active", note: "Transfer native TAO between EVM & Substrate SS58" },
+      { address: "0x0000000000000000000000000000000000000801", name: "StakingPrecompile (V1)", interface: "IStaking (V1)", category: "Subtensor", status: "legacy", note: "Legacy staking interface; migrate to 0x0805" },
+      { address: "0x0000000000000000000000000000000000000802", name: "MetagraphPrecompile", interface: "IMetagraph", category: "Subtensor", status: "active", note: "Per-neuron stake, vtrust, emission, rank, axon & hotkey views" },
+      { address: "0x0000000000000000000000000000000000000803", name: "SubnetPrecompile", interface: "ISubnet", category: "Subtensor", status: "active", note: "Subnet registration, hyperparameters, dissolution & emission weights" },
+      { address: "0x0000000000000000000000000000000000000804", name: "NeuronPrecompile", interface: "INeuron", category: "Subtensor", status: "active", note: "Serve axon & set/commit weights from EVM" },
+      { address: "0x0000000000000000000000000000000000000805", name: "StakingPrecompileV2", interface: "IStakingV2", category: "Subtensor", status: "active", note: "9-decimal rao/alpha stake, limit & non-payable moveStakeLimit" },
+      { address: "0x0000000000000000000000000000000000000806", name: "UidLookupPrecompile", interface: "IUidLookup", category: "Subtensor", status: "active", note: "Bi-directional EVM <-> UID association lookup" },
+      { address: "0x0000000000000000000000000000000000000807", name: "StorageQueryPrecompile", interface: "Selectorless", category: "Subtensor", status: "deprecation_planned", note: "Planned for deprecation; replace with typed view precompiles" },
+      { address: "0x0000000000000000000000000000000000000808", name: "AlphaPrecompile", interface: "IAlpha", category: "Subtensor", status: "active", note: "dTAO reserves, spot/EMA price & simSwapTaoForAlpha" },
+      { address: "0x0000000000000000000000000000000000000809", name: "CrowdloanPrecompile", interface: "ICrowdloan", category: "Subtensor", status: "active", note: "On-chain subnet crowdloan contributions" },
+      { address: "0x000000000000000000000000000000000000080a", name: "LeasingPrecompile", interface: "ILeasing", category: "Subtensor", status: "active", note: "Beneficiary subnet leasing & shares" },
+      { address: "0x000000000000000000000000000000000000080b", name: "ProxyPrecompile", interface: "IProxy", category: "Subtensor", status: "active", note: "Substrate proxy delegation" },
+      { address: "0x000000000000000000000000000000000000080c", name: "AddressMappingPrecompile", interface: "IAddressMapping", category: "Subtensor", status: "active", note: "H160 <-> Substrate AccountId32 mapping" },
+      { address: "0x000000000000000000000000000000000000080d", name: "VotingPowerPrecompile", interface: "IVotingPower", category: "Subtensor", status: "active", note: "Governance voting power queries" },
+      { address: "0x000000000000000000000000000000000000080e", name: "BalancePrecompile", interface: "IBalance", category: "Subtensor", status: "active", note: "Substrate free & locked TAO balance lookups" },
+      { address: "0x000000000000000000000000000000000000080f", name: "SchedulerPrecompile", interface: "IScheduler", category: "Subtensor", status: "active", note: "Runtime scheduler agenda queries" },
+      { address: "0x0000000000000000000000000000000000000810", name: "DrandPrecompile", interface: "IDrand", category: "Subtensor", status: "active", note: "Drand pulse randomness oracle" },
+      { address: "0x0000000000000000000000000000000000000811", name: "TimestampPrecompile", interface: "ITimestamp", category: "Subtensor", status: "active", note: "Pallet Timestamp now() millisecond view" },
+      { address: "0x0000000000000000000000000000000000000812", name: "RuntimeConfigurationPrecompile", interface: "IRuntimeConfiguration", category: "Subtensor", status: "active", note: "Runtime parameter & feature flags" },
+      { address: "0x0000000000000000000000000000000000000813", name: "PrecompileRegistry", interface: "IPrecompileRegistry", category: "Subtensor", status: "active", note: "On-chain deprecation & disabled status oracle" },
+      { address: "0x0000000000000000000000000000000000000814", name: "GammaPrecompile", interface: "IGamma", category: "Subtensor", status: "active", note: "Inter-subnet gamma minting views" }
+    ];
+
+    const PRESET_VULN = `// Intentionally buggy contract matching VulnerableStakerFixture.sol
+contract BadVault {
+  address constant V1 = 0x0000000000000000000000000000000000000801;
+  address constant V2 = 0x0000000000000000000000000000000000000805;
+  address constant SQ = 0x0000000000000000000000000000000000000807;
+
+  function stakeUnsafe(bytes32 hk) external payable {
+    IStakingV2(V2).addStake(hk, msg.value, 1);
+    IStakingV2(V2).addStake(hk, 1 ether, 1);
+    IStakingV1(V1).addStake{value: msg.value}(hk, 1);
+    IStakingV2(V2).moveStakeLimit{value: 1e9}(hk, hk, 1, 8, 1e9, 1e9, true);
+    SQ.call("");
+  }
+}`;
+
+    const PRESET_SAFE = `contract SafeAlphaVault {
+  function stakeSafe(bytes32 hk, uint16 netuid, uint64 limitPrice) external payable {
+    if (ISubnet(0x0000000000000000000000000000000000000803).isSubnetDissolving(netuid)) revert();
+    uint64 taoRao = TaoUnits.weiToRaoExact(msg.value);
+    IStakingV2(0x0000000000000000000000000000000000000805).addStakeLimit{value: 0}(hk, taoRao, limitPrice, false, netuid);
+  }
+}`;
+
+    const SELECTORS = {
+      getUidCount: { addr: "0x0000000000000000000000000000000000000802", sig: "getUidCount(uint16)", sel: "0x1f193572", ret: "(uint16)" },
+      getAlphaPrice: { addr: "0x0000000000000000000000000000000000000808", sig: "getAlphaPrice(uint16)", sel: "0x27083847", ret: "(uint256)" },
+      getTaoInPool: { addr: "0x0000000000000000000000000000000000000808", sig: "getTaoInPool(uint16)", sel: "0x6fe84ec3", ret: "(uint64)" },
+      simSwapTaoForAlpha: { addr: "0x0000000000000000000000000000000000000808", sig: "simSwapTaoForAlpha(uint16,uint64)", sel: "0x10cd45bb", ret: "(uint256)" },
+      isSubnetDissolving: { addr: "0x0000000000000000000000000000000000000803", sig: "isSubnetDissolving(uint16)", sel: "0xfd9f6f83", ret: "(bool)" }
+    };
+
+    let snapshot = FALLBACK_SNAPSHOT;
+
+    // Tab switching
+    document.querySelectorAll("#nav-tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#nav-tabs button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["explorer", "auditor", "registry", "mcp"].forEach((id) => {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+        });
+      });
+    });
+
+    function renderSubnet(sub) {
+      document.getElementById("kpi-chain").textContent = `${sub.chainId} / #${sub.blockNumber}`;
+      document.getElementById("kpi-net").textContent = sub.network || "Bittensor";
+      document.getElementById("kpi-price").textContent = `${sub.alphaPool.alphaPriceTaoApprox} TAO`;
+      document.getElementById("kpi-price-raw").textContent = `raw ${sub.alphaPool.alphaPriceRaw}`;
+      document.getElementById("kpi-pools").textContent = `${Number(sub.alphaPool.taoInPool).toLocaleString()} TAO`;
+      document.getElementById("kpi-alpha-pool").textContent = `${Number(sub.alphaPool.alphaInPool).toLocaleString()} α`;
+      document.getElementById("kpi-uids").textContent = `${sub.metagraph.uidCount} UIDs · κ=${sub.subnet.kappa}`;
+      document.getElementById("kpi-flags").textContent = `Immunity ${sub.subnet.immunityPeriodBlocks} · Dissolving: ${sub.subnet.isDissolving}`;
+      document.getElementById("hotkey0-pre").textContent = sub.metagraph.uid0Hotkey;
+      document.getElementById("rpc-status-pill").textContent = `${sub.chainId === 964 ? "Finney 964" : "Testnet 945"} · Block ${sub.blockNumber}`;
+
+      const tbody = document.getElementById("swap-tbody");
+      tbody.innerHTML = sub.swapCurve.map((pt) =>
+        `<tr><td class="mono">${pt.taoIn}</td><td class="mono">${pt.alphaOut.toFixed(4)}</td><td class="mono">${pt.effectiveTaoPerAlpha}</td><td class="mono">${pt.priceImpactPct}%</td></tr>`
+      ).join("");
+
+      const svg = document.getElementById("slippage-svg");
+      const W = 560, H = 230, pad = { l: 55, r: 22, t: 20, b: 36 };
+      const maxImpact = Math.max(0.2, ...sub.swapCurve.map((p) => p.priceImpactPct * 1.2));
+      const xs = sub.swapCurve.map((_, i) => pad.l + (i / (sub.swapCurve.length - 1 || 1)) * (W - pad.l - pad.r));
+      const ys = sub.swapCurve.map((p) => H - pad.b - (p.priceImpactPct / maxImpact) * (H - pad.t - pad.b));
+      const pathD = xs.map((x, i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${ys[i].toFixed(1)}`).join(" ");
+      svg.innerHTML = `
+        <line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#334155"/>
+        <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#334155"/>
+        <text x="8" y="${pad.t + 8}" fill="#8da2c0" font-size="11" font-family="monospace">${maxImpact.toFixed(2)}%</text>
+        <text x="12" y="${H - pad.b}" fill="#8da2c0" font-size="11" font-family="monospace">0%</text>
+        <path d="${pathD}" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        ${xs.map((x, i) => `
+          <circle cx="${x.toFixed(1)}" cy="${ys[i].toFixed(1)}" r="5" fill="#22c55e" stroke="#071019" stroke-width="1.5"/>
+          <text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">${sub.swapCurve[i].taoIn} TAO</text>
+          <text x="${x.toFixed(1)}" y="${Math.max(15, ys[i] - 10).toFixed(1)}" text-anchor="middle" fill="#7dd3fc" font-size="11" font-family="monospace">${sub.swapCurve[i].priceImpactPct}%</text>
+        `).join("")}
+      `;
+    }
+
+    async function queryLiveRpc(netName, uid) {
+      const url = netName === "testnet" ? "https://test.chain.opentensor.ai" : "https://lite.chain.opentensor.ai";
+      const hexU16 = uid.toString(16).padStart(64, "0");
+      const mkSwap = (tao) => "0x10cd45bb" + hexU16 + BigInt(tao * 1e9).toString(16).padStart(64, "0");
+      const batch = [
+        { jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] },
+        { jsonrpc: "2.0", id: 2, method: "eth_blockNumber", params: [] },
+        { jsonrpc: "2.0", id: 3, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000802", data: "0x1f193572" + hexU16 }, "latest"] },
+        { jsonrpc: "2.0", id: 4, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000802", data: "0x802a9981" + hexU16 + "0".repeat(64) }, "latest"] },
+        { jsonrpc: "2.0", id: 5, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000808", data: "0x27083847" + hexU16 }, "latest"] },
+        { jsonrpc: "2.0", id: 6, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000808", data: "0x6fe84ec3" + hexU16 }, "latest"] },
+        { jsonrpc: "2.0", id: 7, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000808", data: "0x59030f6d" + hexU16 }, "latest"] },
+        { jsonrpc: "2.0", id: 8, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000803", data: "0x7259f9dc" + hexU16 }, "latest"] },
+        { jsonrpc: "2.0", id: 9, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000803", data: "0xfd9f6f83" + hexU16 }, "latest"] },
+        { jsonrpc: "2.0", id: 10, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000808", data: mkSwap(1) }, "latest"] },
+        { jsonrpc: "2.0", id: 11, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000808", data: mkSwap(10) }, "latest"] },
+        { jsonrpc: "2.0", id: 12, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000808", data: mkSwap(50) }, "latest"] },
+        { jsonrpc: "2.0", id: 13, method: "eth_call", params: [{ to: "0x0000000000000000000000000000000000000808", data: mkSwap(100) }, "latest"] }
+      ];
+      document.getElementById("query-meta").textContent = "Querying live " + url + "...";
+      const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(batch) });
+      const arr = await res.json();
+      const map = new Map(arr.map((x) => [x.id, x.result]));
+      const taoPoolRao = BigInt(map.get(6));
+      const alphaPoolRao = BigInt(map.get(7));
+      const spotRatio = alphaPoolRao > 0n ? Number(taoPoolRao) / Number(alphaPoolRao) : 0;
+      const curve = [1, 10, 50, 100].map((taoIn, idx) => {
+        const alphaOut = Number(BigInt(map.get(10 + idx))) / 1e9;
+        const exec = alphaOut > 0 ? taoIn / alphaOut : 0;
+        const impact = spotRatio > 0 && exec > spotRatio ? ((exec - spotRatio) / spotRatio) * 100 : 0;
+        return { taoIn, alphaOut, effectiveTaoPerAlpha: Number(exec.toFixed(8)), priceImpactPct: Number(impact.toFixed(4)) };
+      });
+      renderSubnet({
+        netuid: uid,
+        chainId: Number(BigInt(map.get(1))),
+        blockNumber: Number(BigInt(map.get(2))),
+        network: netName === "testnet" ? "Bittensor Testnet" : "Bittensor Finney Mainnet",
+        metagraph: { uidCount: Number(BigInt(map.get(3))), uid0Hotkey: map.get(4) || "0x" + "00".repeat(32) },
+        subnet: { kappa: Number(BigInt(map.get(8))), immunityPeriodBlocks: 7200, isDissolving: BigInt(map.get(9)) !== 0n },
+        alphaPool: {
+          alphaPriceRaw: BigInt(map.get(5)).toString(),
+          alphaPriceTaoApprox: Number((Number(BigInt(map.get(5))) / 1e18).toFixed(8)),
+          taoInPool: Number((Number(taoPoolRao) / 1e9).toFixed(4)),
+          alphaInPool: Number((Number(alphaPoolRao) / 1e9).toFixed(4))
+        },
+        swapCurve: curve
+      });
+      document.getElementById("query-meta").textContent = "Live RPC synced at " + new Date().toLocaleTimeString();
+    }
+
+    document.querySelectorAll("#subnet-pills button").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#subnet-pills button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const uid = Number(b.dataset.uid);
+        document.getElementById("custom-uid").value = uid;
+        const found = snapshot.subnets.find((s) => s.netuid === uid);
+        if (found) renderSubnet(found);
+      });
+    });
+
+    document.getElementById("btn-live-query").addEventListener("click", async () => {
+      const uid = Number(document.getElementById("custom-uid").value || 1);
+      const net = document.getElementById("net-select").value;
+      try {
+        await queryLiveRpc(net, uid);
+      } catch (e) {
+        document.getElementById("query-meta").textContent = "Live RPC fallback active (" + e.message + ")";
+      }
+    });
+
+    // Browser auditor matching cli/auditor.mjs
+    function runBrowserAudit(src) {
+      const lines = src.split(/\r?\n/);
+      const findings = [];
+      const strip = (l) => (l.indexOf("//") >= 0 ? l.slice(0, l.indexOf("//")) : l);
+      const add = (id, sev, line, msg) => findings.push({ id, sev, line, msg });
+      lines.forEach((raw, i) => {
+        const line = i + 1, c = strip(raw);
+        if (!c.trim()) return;
+        if (/0x0{36}0801\b/i.test(c)) add("SF-001", "High", line, "Deprecated StakingV1 (0x0801) referenced; migrate to 0x0805.");
+        if (/0x0{36}0807\b/i.test(c)) add("SF-002", "High", line, "Deprecation-planned StorageQuery (0x0807) referenced.");
+        if (/\b(?:addStake|addStakeLimit|removeStake|removeStakeLimit|simSwapTaoForAlpha)\b[^;\n]*\bmsg\.value\b/i.test(c) && !/weiToRao/.test(c)) {
+          add("SF-003", "Critical", line, "Raw 18-decimal msg.value passed into 9-decimal rao/alpha precompile argument.");
+        }
+        if (/\b(?:addStake|addStakeLimit|removeStake|removeStakeLimit|simSwapTaoForAlpha)\b[^;\n]*(?:\b\d+\s*ether\b|\b1e18\b)/i.test(c)) {
+          add("SF-004", "High", line, "1e18 / ether literal passed inside rao precompile call.");
+        }
+        if (/\.\s*(?:addStake|removeStake)\s*(?:\{[^}]*\})?\s*\(/.test(c)) {
+          add("SF-005", "Medium", line, "Unbounded addStake/removeStake call without slippage limit price.");
+        }
+        if (/moveStakeLimit\s*\{[^}]*value\s*:/.test(c)) {
+          add("SF-006", "High", line, "Payable {value:...} attached to non-payable moveStakeLimit.");
+        }
+        if (/\.call\s*(?:\{[^}]*\})?\s*\(/.test(c) && !/^\s*(?:\(\s*bool\s+\w+|bool\s+\w+)/.test(c)) {
+          add("SF-008", "High", line, "Unchecked low-level precompile .call return status.");
+        }
+      });
+      const clean = lines.map(strip).join("\n");
+      if (/addStake(?:Limit)?\s*(?:\{[^}]*\})?\s*\(/.test(clean) && !/isSubnetDissolving\s*\(/.test(clean)) {
+        add("SF-007", "Medium", 1, "Staking contract missing ISubnet(0x0803).isSubnetDissolving(netuid) guard.");
+      }
+      const el = document.getElementById("audit-results");
+      if (findings.length === 0) {
+        el.innerHTML = `<span class="badge ok">0 FINDINGS · CI GATE PASS</span> <span class="muted">All 8 Subtensor EVM safety checks passed cleanly.</span>`;
+        return;
+      }
+      el.innerHTML = `<div style="margin-bottom:8px"><span class="badge crit">${findings.length} FINDINGS</span></div>` +
+        findings.map((f) => `<div style="padding:7px 0;border-bottom:1px solid var(--border)"><span class="badge ${f.sev === "Critical" ? "crit" : f.sev === "High" ? "high" : "med"}">${f.sev}</span> <strong>${f.id}</strong> line ${f.line}: ${f.msg}</div>`).join("");
+    }
+
+    function updateUnitConverter() {
+      const kind = document.getElementById("unit-kind").value;
+      const raw = document.getElementById("unit-val").value.trim() || "0";
+      try {
+        const U64 = 18446744073709551615n;
+        let rao = 0n, wei = 0n, dust = 0n;
+        if (kind === "tao") {
+          const [w = "0", f = ""] = raw.split(".");
+          rao = BigInt(w) * 1000000000n + BigInt((f + "000000000").slice(0, 9));
+          wei = rao * 1000000000n;
+        } else if (kind === "wei") {
+          wei = BigInt(raw); rao = wei / 1000000000n; dust = wei % 1000000000n;
+        } else {
+          rao = BigInt(raw); wei = rao * 1000000000n;
+        }
+        document.getElementById("unit-out").textContent = JSON.stringify({
+          taoApprox: (Number(rao) / 1e9).toString(),
+          rao: rao.toString(),
+          wei: wei.toString(),
+          dustWei: dust.toString(),
+          exactRaoSafe: dust === 0n && rao > 0n && rao <= U64,
+          fitsUint64: rao <= U64
+        }, null, 2);
+      } catch (e) {
+        document.getElementById("unit-out").textContent = "Invalid integer/decimal: " + e.message;
+      }
+    }
+
+    function updateCalldata() {
+      const item = SELECTORS[document.getElementById("cd-sig").value];
+      const uid = Number(document.getElementById("cd-netuid").value || 1);
+      const rao = BigInt(document.getElementById("cd-rao").value || "1000000000");
+      const arg1 = uid.toString(16).padStart(64, "0");
+      const hasRao = item.sig.includes("uint64");
+      const calldata = item.sel + arg1 + (hasRao ? rao.toString(16).padStart(64, "0") : "");
+      document.getElementById("cd-out").textContent =
+`Target  : ${item.addr}
+Sig     : ${item.sig}
+Calldata: ${calldata}
+Foundry : cast call ${item.addr} "${item.sig}${item.ret}" ${uid}${hasRao ? " " + rao.toString() : ""} --rpc-url https://lite.chain.opentensor.ai`;
+    }
+
+    function renderRegistry(q = "") {
+      const needle = q.trim().toLowerCase();
+      const rows = PRECOMPILES.filter((p) => !needle || (p.address + p.name + p.interface + p.note).toLowerCase().includes(needle));
+      document.getElementById("reg-tbody").innerHTML = rows.map((p) => {
+        const badge = p.status === "active" ? `<span class="badge ok">Active</span>` : `<span class="badge high">${p.status}</span>`;
+        return `<tr><td class="mono">${p.address}</td><td><strong>${p.name}</strong></td><td class="mono">${p.interface}</td><td>${badge}</td><td class="muted">${p.note}</td></tr>`;
+      }).join("");
+    }
+
+    document.getElementById("audit-src").value = PRESET_VULN;
+    runBrowserAudit(PRESET_VULN);
+    document.getElementById("btn-preset-vuln").onclick = () => { document.getElementById("audit-src").value = PRESET_VULN; runBrowserAudit(PRESET_VULN); };
+    document.getElementById("btn-preset-safe").onclick = () => { document.getElementById("audit-src").value = PRESET_SAFE; runBrowserAudit(PRESET_SAFE); };
+    document.getElementById("btn-run-audit").onclick = () => runBrowserAudit(document.getElementById("audit-src").value);
+    document.getElementById("unit-kind").onchange = updateUnitConverter;
+    document.getElementById("unit-val").oninput = updateUnitConverter;
+    document.getElementById("cd-sig").onchange = updateCalldata;
+    document.getElementById("cd-netuid").oninput = updateCalldata;
+    document.getElementById("cd-rao").oninput = updateCalldata;
+    document.getElementById("reg-filter").oninput = (e) => renderRegistry(e.target.value);
+
+    updateUnitConverter();
+    updateCalldata();
+    renderRegistry();
+
+    fetch("./finney-snapshot.json").then((r) => r.ok ? r.json() : FALLBACK_SNAPSHOT).then((d) => {
+      if (d && Array.isArray(d.subnets) && d.subnets.length) snapshot = d;
+      renderSubnet(snapshot.subnets[0]);
+      document.getElementById("query-meta").textContent = `Loaded Finney snapshot (block ${snapshot.blockNumber}, ${snapshot.subnets.length} subnets)`;
+    }).catch(() => renderSubnet(snapshot.subnets[0]));
+  </script>
+</body>
+</html>

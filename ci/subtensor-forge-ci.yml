@@ -1,0 +1,30 @@
+name: SubtensorForge CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.0.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Foundry Precompile & Vault Tests
+        run: forge test --no-match-path test/FinneyForkProbe.t.sol -vv
+
+      - name: Run Node CLI, Auditor & MCP Tests
+        run: node --test tests/cli.test.mjs
+
+      - name: Gate Safe Reference Vault with 8-Rule Rao/Wei Auditor
+        run: node cli/subtensor-forge.mjs audit contracts/examples/SafeAlphaVault.sol
