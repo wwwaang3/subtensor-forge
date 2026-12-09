@@ -22,5 +22,14 @@
 - **Anything else you'd like us to know? (Optional)** (`272 chars <= 300`):
   `Zero-dependency Foundry + Node 22 + MCP toolkit verified live on Finney block 9684104 (Chain ID 964) & Testnet (945): 21/21 Foundry offline/hydrated tests, 1/1 live Finney fork probe, 22/22 CLI/auditor/MCP/Finney tests pass. Fixes the 1e18 wei vs 1e9 rao staking hazard.`
 - **Testnet NetUID (Optional)**: Leave empty (Track 2 does not require a subnet NetUID)
-- **Demo & Pitch Video Link*** (`<= 300`): `TBD (Wave 4E @wwwaaanng X narrated H.264 demo post)`
+- **Demo & Pitch Video Link*** (`<= 300`): `https://x.com/wwwaaanng/status/2130638190088536168`
 - **Custom Track**: `[x] Bittensor Developer Tools & Infrastructure`
+
+---
+
+## Verified Submission Record (`2026-12-09 CST`)
+- **HackQuest Project UUID**: `117ca62a-34a6-4513-a77a-88d72264aa4c`
+- **Confirmation**: `成功地 提交项目` (`2026 Bittensor Global Hackathon`, Track 2: `Bittensor Developer Tools & Infrastructure`)
+- **Payout Wallet**: `0xD1Fda325aea4e517789D073D6F63336aB7b0f8C4`
+- **Live Demo Video Post**: https://x.com/wwwaaanng/status/2130638190088536168
+- **Live GitHub Pages Workbench**: https://wwwaang3.github.io/subtensor-forge/ (`HTTP/2 200`)
